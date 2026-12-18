@@ -1,5 +1,411 @@
 /* Основные стили проекта. Это стили для темы, которую вы верстаете первой. */
 
 .page {
-  /* сохраните в разметке и стилях класс page у тега body. Он удобен, чтобы составлять селекторы для разных цветовых тем. */
+  /* сохраните в разметке и стилях класс page. На его основе работает скрипт. */
+  min-block-size: 100vh;
+  color: var(--main-text-color);
+  font-family: var(--font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+  background-color: var(--background-color);
+  background-image: var(--background-image);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+  transition-duration: var(--transition-duration);
+}
+
+/* Шапка */
+
+.header {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-block-size: 668px;
+  height: 100vh;
+  padding: 0 20px;
+}
+
+.header__rec {
+  position: absolute;
+  inset-block-start: 21px;
+  inset-inline-end: 49px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--rec-color);
+  font-size: 18px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.header__rec::after {
+  content: "";
+  inline-size: 9px;
+  block-size: 9px;
+  border-radius: 50%;
+  background-color: var(--rec-color);
+  box-shadow: 0 0 4px 2px var(--rec-color);
+}
+
+.header__theme-menu {
+  padding-block-start: 20px;
+  justify-self: end;
+}
+
+.header__theme-menu-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.header__theme-menu-button {
+  border: 1px solid transparent;
+  padding: 2.5px 12px;
+  color: var(--section-title-color);
+  font-family: var(--font-family);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: lowercase;
+  background-color: transparent;
+  cursor: pointer;
+  transition: border-color var(--transition-duration), color var(--transition-duration);
+}
+
+.header__theme-menu-button:hover {
+  border-color: var(--hover-color);
+}
+
+.header__theme-menu-button:focus {
+  outline: none;
+}
+
+.header__theme-menu-button:focus-visible {
+  border-block-end: 1px solid var(--section-title-color);
+  outline: none;
+}
+
+.header__theme-menu-button_active {
+  border-color: var(--section-title-color);
+  pointer-events: none;
+}
+
+.header__theme-menu-button:disabled {
+  cursor: default;
+}
+
+.header__title-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 57px;
+  padding-block: 70px 74px;
+}
+
+.header__title {
+  margin-inline-start: 0;
+  color: var(--title-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.825;
+  text-shadow: 4px 4px 0 var(--title-decor);
+}
+
+.header__subtitle {
+  align-self: flex-end;
+  max-inline-size: 50%;
+  font-weight: 700;
+}
+
+/* Основное содержимое */
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  margin-block: 34px;
+  padding: 0 10px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  line-height: 1.3;
+}
+
+.section__title {
+  color: var(--section-title-color);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.section__article-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.section__article-item {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section__article-title {
+  color: var(--article-title-color);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.section__article-title_regular {
+  font-weight: 400;
+}
+
+.section__article-text {
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.3;
+}
+
+.section__article-text-link {
+  border-block-end: 1px solid transparent;
+  text-shadow: 3px 3px 0 var(--link-shadow);
+  transition: border-color var(--transition-duration);
+}
+
+.section__article-text-link:hover {
+  border-block-end-color: var(--main-text-color);
+}
+
+.section__article-text-link:focus {
+  outline: none;
+}
+
+.section__article-text-link:focus-visible {
+  outline: 1px solid var(--main-text-color);
+  outline-offset: 2px;
+}
+
+.section__article-list-title {
+  color: var(--article-title-color);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.dark-title {
+  color: var(--article-title-color);
+}
+
+.section:last-of-type {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section:last-of-type .section__title {
+  margin: 0;
+}
+
+.section__image {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* Подвал */
+
+.footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 668px;
+  height: 100vh;
+  padding: 20px;
+}
+
+.footer__title {
+  color: var(--title-color);
+  font-size: clamp(7.25rem, 7.0115rem + 1.0178vw, 7.5rem);
+  font-weight: 700;
+  line-height: 0.825;
+  text-shadow: 2px 2px 0 var(--title-decor);
+}
+
+@media (width < 768px) and (width >= 375px) {
+  .header {
+    padding: 0 10px;
+  }
+
+  .header__rec {
+    inset-block-start: 11px;
+    inset-inline-end: 39px;
+  }
+
+  .header__theme-menu {
+    padding-block-start: 75px;
+  }
+
+  .header__theme-menu-list {
+    gap: 9px;
+  }
+
+  .header__title-container {
+    gap: 57px;
+    padding-block: 70px 74px;
+  }
+
+  .header__subtitle {
+    max-inline-size: 100%;
+  }
+
+  .footer {
+    padding: 10px;
+  }
+}
+
+/* Планшет */
+
+@media (width >= 768px) {
+  .header__theme-menu {
+    padding-block-start: 190px;
+  }
+
+  .header__title-container {
+    gap: 133px;
+    padding-block: 150px 183px;
+  }
+
+  .header__title {
+    margin-inline-start: -3%;
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    text-shadow: 4px 4px 0 var(--title-decor);
+  }
+
+  .header__subtitle {
+    max-inline-size: 50%;
+  }
+
+  .main {
+    gap: 80px;
+    margin-block: 60px;
+    padding: 0 20px;
+  }
+
+  .section:first-of-type,
+  .section:nth-of-type(3) {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .section:first-of-type .section__title,
+  .section:nth-of-type(3) .section__title {
+    flex: 0 0 auto;
+    inline-size: 32%;
+  }
+
+  .section:first-of-type .section__article-list,
+  .section:nth-of-type(3) .section__article-list {
+    flex: 0 0 auto;
+    inline-size: 65%;
+  }
+
+  .section:nth-of-type(2) .section__title {
+    inline-size: 35%;
+  }
+
+  .section:nth-of-type(2) .section__article-item {
+    inline-size: 100%;
+  }
+
+  .section:last-of-type {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px 19px;
+  }
+
+  .section:last-of-type .section__title {
+    grid-column: 1 / -1;
+  }
+
+  .section:last-of-type .section__image {
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .section:last-of-type .section__image:first-of-type,
+  .section:last-of-type .section__image:last-of-type {
+    grid-column: span 2;
+  }
+
+  .section:last-of-type .section__image:nth-of-type(2),
+  .section:last-of-type .section__image:nth-of-type(3) {
+    grid-row: span 2;
+  }
+
+  .footer__title {
+    font-size: clamp(7.5rem, 0.5625rem + 14.4531vw, 9.8125rem);
+    text-shadow: 2px 2px 0 var(--title-decor);
+  }
+}
+
+/* Десктоп */
+
+@media (width >= 1024px) {
+  .header__theme-menu {
+    padding-block-start: 20px;
+    justify-self: center;
+  }
+
+  .header__theme-menu-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header__title-container {
+    gap: 76px;
+    padding-block: 238px 136px;
+  }
+
+  .header__title {
+    margin-inline-start: -2%;
+    text-shadow: 4px 4px 0 var(--title-shadow);
+  }
+
+  .header__subtitle {
+    max-inline-size: 50%;
+  }
+
+  .section:nth-of-type(2) .section__title {
+    inline-size: 30%;
+  }
+
+  .section:nth-of-type(2) .section__article-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .section:nth-of-type(2) .section__article-item {
+    flex: 0 0 auto;
+    inline-size: 32%;
+  }
+
+  .footer__title {
+    text-shadow: 2px 2px 0 var(--title-shadow);
+  }
 }

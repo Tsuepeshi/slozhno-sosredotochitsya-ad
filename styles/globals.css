@@ -40,3 +40,46 @@ a {
   font-size: inherit;
   line-height: inherit;
 }
+
+a {
+  text-decoration: none;
+}
+
+.decorated-zone::before {
+  content: "";
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border-inline-start: 1px solid var(--corners-color);
+  border-block-end: 1px solid var(--corners-color);
+  inset-inline-start: 20px;
+  inset-block-end: 20px;
+}
+
+.decorated-zone::after {
+  content: "";
+  position: absolute;
+  inline-size: 25px;
+  block-size: 25px;
+  border-inline-end: 1px solid var(--corners-color);
+  border-block-start: 1px solid var(--corners-color);
+  inset-inline-end: 20px;
+  inset-block-start: 20px;
+}
+
+.title-decor {
+  color: var(--article-title-color);
+  background-color: var(--title-decor);
+}
+
+@media (width < 768px) and (width >= 375px) {
+  .decorated-zone::before {
+    inset-inline-start: 10px;
+    inset-block-end: 10px;
+  }
+
+  .decorated-zone::after {
+    inset-inline-end: 10px;
+    inset-block-start: 10px;
+  }
+}
